@@ -31,6 +31,8 @@ export function ThemeProvider({ theme, children }: { theme: InviteTheme; childre
     <div
       className={`invite-root bg-${theme.bgStyle}${theme.darkMode ? " dark-mode" : ""}`}
       style={variables}
+      data-theme-id={theme.id}
+      data-theme-bg={tokens.bg}
       data-ornaments={theme.ornaments}
     >
       {children}

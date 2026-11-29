@@ -158,10 +158,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .phone-screen .scratch-heart { height: 100%; }
 .mobile-tabs { display: none; }
 
-.invite-root { position: relative; isolation: isolate; --bg: #fbe9d0; --paper: #fff6ea; --primary: #9b1b4b; --primary-contrast: #fff; --accent-1: #e9cf7a; --accent-2: #b8892f; --ink: #3a2a20; --muted: #806a5b; --border: #e7d1b7; --heart-scratch-1: #9b1b4b; --heart-scratch-2: #6f1436; --overlay: #321725; --card-radius: 26px; --script-size: 58px; color: var(--ink); background: var(--bg); font-family: var(--font-body), sans-serif; overflow: clip; }
+.invite-root { position: relative; isolation: isolate; --bg: #fbe9d0; --paper: #fff6ea; --primary: #9b1b4b; --primary-contrast: #fff; --accent-1: #e9cf7a; --accent-2: #b8892f; --ink: #3a2a20; --muted: #806a5b; --border: #e7d1b7; --heart-scratch-1: #9b1b4b; --heart-scratch-2: #6f1436; --overlay: #321725; --card-radius: 26px; --script-size: 58px; color: var(--ink); background-color: var(--bg); font-family: var(--font-body), sans-serif; overflow: clip; }
 .invite-root.bg-gradient { background: radial-gradient(ellipse at top, color-mix(in srgb,var(--accent-1) 20%,var(--bg)), transparent 50%), var(--bg); }
-.invite-root.bg-grain { background-image: radial-gradient(color-mix(in srgb,#8a6130 var(--texture-opacity),transparent) .65px,transparent .65px); background-size: 5px 5px; }
-.invite-root.bg-pattern { background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb,var(--primary) var(--texture-opacity),transparent) 1px, transparent 0); background-size: 23px 23px; }
+.invite-root.bg-grain { background-image: radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent-1) 22%,transparent),transparent 58%),radial-gradient(color-mix(in srgb,var(--accent-2) var(--texture-opacity),transparent) .65px,transparent .65px); background-size: auto,5px 5px; }
+.invite-root.bg-pattern { background-image: radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent-1) 18%,transparent),transparent 58%),radial-gradient(circle at 1px 1px, color-mix(in srgb,var(--primary) var(--texture-opacity),transparent) 1px, transparent 0); background-size: auto,23px 23px; }
 .invite-root.dark-mode { color-scheme: dark; }
 .envelope-intro { position: fixed; z-index: 90; inset: 0; display: grid; place-items: center; padding: 20px; overflow: hidden; background: radial-gradient(ellipse at 50% 8%, color-mix(in srgb,var(--accent-1) 26%,var(--bg)), var(--bg) 72%); color: var(--ink); }
 .envelope-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(100%,720px); min-height: min(100%,760px); text-align: center; }
@@ -337,12 +337,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-lantern-left { left: 9%; }
 .hero-lantern-right { right: 9%; animation-delay: -1.8s; }
 
-.countdown-frame { width: min(100%, 960px); margin: 0 auto; padding: 0; text-align: center; }
+.countdown-frame { width: min(100%, 960px); margin: 0 auto; padding: clamp(18px,3vw,30px); border: 1px solid color-mix(in srgb,var(--accent-2) 48%,var(--border)); border-radius: clamp(22px,4vw,38px); background: color-mix(in srgb,var(--paper) 72%,var(--bg)); box-shadow: inset 0 0 0 5px color-mix(in srgb,var(--accent-1) 10%,transparent),0 16px 42px color-mix(in srgb,var(--primary) 9%,transparent); text-align: center; }
 .countdown-frame .invite-heading { max-width: 100%; margin: 0 auto; font-size: clamp(32px, 8vw, 58px); line-height: 1.02; text-wrap: balance; }
 .countdown-unit strong { animation: number-arrive .28s ease both; }
-.countdown-elephants { position: relative; width: min(100%, 820px); aspect-ratio: 1376 / 768; margin: 24px auto 0; isolation: isolate; }
-.countdown-elephants img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.countdown-elephants .artwork-color-wash { position: absolute; z-index: 1; inset: 0; display: block; background: var(--primary); mix-blend-mode: color; opacity: .38; pointer-events: none; }
+.countdown-elephants { position: relative; width: min(100%, 820px); aspect-ratio: 1376 / 768; margin: 24px auto 0; isolation: isolate; border-radius: 24px; background: color-mix(in srgb,var(--bg) 64%,var(--primary)); }
+.countdown-elephants img { position: relative; z-index: 0; display: block; width: 100%; height: 100%; object-fit: contain; filter: saturate(.86) contrast(1.04); }
+.countdown-elephants .artwork-color-wash { position: absolute; z-index: 1; inset: 0; display: block; border-radius: inherit; background: linear-gradient(135deg,var(--primary),var(--accent-1) 58%,var(--accent-2)); mix-blend-mode: color; opacity: .62; pointer-events: none; }
 .countdown-elephants::after { position: absolute; z-index: 2; inset: 8% 20%; content: ""; border: 1px solid color-mix(in srgb,var(--accent-2) 60%,transparent); border-radius: 50%; opacity: .55; pointer-events: none; }
 
 .events-grid { gap: clamp(12px, 2vw, 20px); margin-top: clamp(22px, 3vw, 36px); }
