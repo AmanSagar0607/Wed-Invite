@@ -21,7 +21,7 @@ type Petal = { x: number; y: number; size: number; speed: number; sway: number; 
 const butterflyColors = ["#a66b2d", "#4e8790", "#d78085", "#c98b46"];
 const petalColors = ["#d88b32", "#e0a340", "#d57b45", "#bf6a5d", "#edbd69"];
 
-function makeButterflies(count: number, width: number, height: number): Butterfly[] {
+function makeButterflies(count: number, width: number, height: number, colors = butterflyColors): Butterfly[] {
   return Array.from({ length: count }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
@@ -31,13 +31,13 @@ function makeButterflies(count: number, width: number, height: number): Butterfl
     amplitude: 8 + Math.random() * 23,
     phase: Math.random() * Math.PI * 2,
     flapRate: 6 + Math.random() * 3,
-    color: butterflyColors[Math.floor(Math.random() * butterflyColors.length)],
+    color: colors[Math.floor(Math.random() * colors.length)],
     nextLanding: 8 + Math.random() * 15,
     landedUntil: 0,
   }));
 }
 
-function makePetals(count: number, width: number, height: number): Petal[] {
+function makePetals(count: number, width: number, height: number, colors = petalColors): Petal[] {
   return Array.from({ length: count }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
@@ -46,7 +46,7 @@ function makePetals(count: number, width: number, height: number): Petal[] {
     sway: 5 + Math.random() * 15,
     phase: Math.random() * Math.PI * 2,
     rotation: Math.random() * Math.PI * 2,
-    color: petalColors[Math.floor(Math.random() * petalColors.length)],
+    color: colors[Math.floor(Math.random() * colors.length)],
   }));
 }
 
@@ -101,7 +101,7 @@ function drawPetal(context: CanvasRenderingContext2D, petal: Petal) {
   context.restore();
 }
 
-export function InviteMotionLayer({ butterflies: showButterflies = true }: { butterflies?: boolean }) {
+export function InviteMotionLayer({ butterflies: showButterflies = true, primary, accent1, accent2 }: { butterflies?: boolean; primary?: string; accent1?: string; accent2?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [stats, setStats] = useState({ count: 0, fps: 0 });
   const showStats = process.env.NODE_ENV === "development";
@@ -130,8 +130,10 @@ export function InviteMotionLayer({ butterflies: showButterflies = true }: { but
 
     const createParticles = () => {
       const count = reducedMotion ? 4 : window.innerWidth < 640 ? 8 : 18;
-      butterflies = makeButterflies(count, width, height);
-      petals = makePetals(reducedMotion ? 0 : window.innerWidth < 640 ? 11 : 20, width, height);
+      const butterflyPalette = primary && accent1 && accent2 ? [primary, accent1, accent2] : butterflyColors;
+      const petalPalette = primary && accent1 && accent2 ? [accent1, accent2, primary] : petalColors;
+      butterflies = makeButterflies(count, width, height, butterflyPalette);
+      petals = makePetals(reducedMotion ? 0 : window.innerWidth < 640 ? 11 : 20, width, height, petalPalette);
       setStats((current) => ({ ...current, count }));
       degraded = false;
     };
@@ -269,7 +271,7 @@ export function InviteMotionLayer({ butterflies: showButterflies = true }: { but
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerleave", handlePointerLeave);
     };
-  }, [showButterflies]);
+  }, [accent1, accent2, primary, showButterflies]);
 
   return (
     <>

@@ -10,6 +10,7 @@ export function ElephantPair() {
         height={768}
         sizes="(max-width: 640px) 92vw, (max-width: 1100px) 62vw, 680px"
       />
+      <span className="artwork-color-wash" />
     </div>
   );
 }

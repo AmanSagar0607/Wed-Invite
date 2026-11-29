@@ -258,7 +258,7 @@ export function InviteRenderer({ invite, compact = false }: { invite: InviteData
 
   return (
     <ThemeProvider theme={invite.theme}>
-      <InviteMotionLayer butterflies={invite.theme.butterflies} />
+      <InviteMotionLayer butterflies={invite.theme.butterflies} primary={invite.theme.tokens.primary} accent1={invite.theme.tokens.accent1} accent2={invite.theme.tokens.accent2} />
       {!compact && !introDismissed && <EnvelopeIntro invite={invite} onOpen={toggleMusic} onComplete={() => setIntroDismissed(true)} />}
       <div className="invite-sections" aria-hidden={!compact && !introDismissed} inert={!compact && !introDismissed}>
         {Array.from(new Set(invite.sectionOrder)).filter((id) => invite.sections[id] !== false && sections[id]).map((id) => <div key={id} style={invite.theme.sectionBackgrounds[id] ? { "--section-bg": backgroundValue(invite.theme.sectionBackgrounds[id]) } as CSSProperties : undefined}>{sections[id]}</div>)}
