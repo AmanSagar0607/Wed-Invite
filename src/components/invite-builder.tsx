@@ -200,6 +200,11 @@ export function InviteBuilder({ initialThemeId }: { initialThemeId?: string }) {
     setPublishError("");
     setValidationErrors([]);
     setPublishedUrl("");
+    if (invite.whatsappNumber.replace(/\D/g, "").length < 7) {
+      setPublishError("Add the host WhatsApp number before publishing. Guests use it as the RSVP destination.");
+      setValidationErrors(["Host WhatsApp number: enter the country code and a valid phone number."]);
+      return;
+    }
     const parsed = inviteSchema.safeParse(invite);
     if (!parsed.success) {
       setPublishError("Review these invitation details before publishing:");
@@ -347,7 +352,7 @@ export function InviteBuilder({ initialThemeId }: { initialThemeId?: string }) {
             <div className="field-grid">
               <TextField id="wedding-date" label="Wedding date" type="date" value={invite.weddingDate} onChange={(value) => updateTop("weddingDate", value)} />
               <TextField id="invite-hashtag" label="Celebration hashtag" value={invite.hashtag} onChange={(value) => updateTop("hashtag", value)} maxLength={80} />
-              <TextField id="whatsapp-number" label="Host WhatsApp number" type="tel" value={invite.whatsappNumber} onChange={(value) => updateTop("whatsappNumber", value)} placeholder="Country code + number" maxLength={24} />
+              <TextField id="whatsapp-number" label="Host WhatsApp number (required for RSVP)" type="tel" value={invite.whatsappNumber} onChange={(value) => updateTop("whatsappNumber", value)} placeholder="Country code + number" maxLength={24} />
               <TextField id="hero-video" label="Hero video URL" value={invite.heroVideo} onChange={(value) => updateTop("heroVideo", value)} placeholder="/short-ambient-clip.mp4 or a video URL" maxLength={500} />
               <TextField id="music-url" label="Music URL (MP3)" value={invite.musicUrl} onChange={(value) => updateTop("musicUrl", value)} placeholder="Paste a licensed audio URL" maxLength={500} />
               <AudioUpload value={invite.musicUrl} onChange={(value) => updateTop("musicUrl", value)} />
